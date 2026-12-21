@@ -1,19 +1,21 @@
 from engine import Value
 
-a=Value(2.0)
-b=Value(3.0)
-c=Value(4.0)
+w=Value(3.0)
+x=Value(2.0)
+b=Value(1.0)
+y=Value(10.0)
 
-d=a*b
-e=d+c
+# Forward propagation
+prediction=w*x+b
 
-e.grad=1.0
+loss=(prediction-y)**2
 
-e._backward()
-d._backward()
+# Backpropagation
+loss.backward()
 
-print("a:",a)
-print("b:",b)
-print("c:",c)
-print("d:",d)
-print("e:",e)
+print("Prediction:",prediction)
+print("Loss:",loss)
+
+print("Weight gradient:",w.grad)
+print("Bias gradient:",b.grad)
+print("Input gradient:",x.grad)
